@@ -7,6 +7,34 @@
         <language>en</language>
         <!-- No update is advertised until its signed archive has been published. -->
         <item>
+            <title>3.1.0</title>
+            <pubDate>Sun, 13 Dec 2026 18:08:19 +0100</pubDate>
+            <link>https://github.com/zEhmsy/fluxa/releases/tag/v3.1.0</link>
+            <sparkle:version>30</sparkle:version>
+            <sparkle:shortVersionString>3.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Fluxa 3.1.0 (30)
+
+## Open Ports
+
+- **See what's listening:** a new **Open Ports** window lists every TCP port your user's processes are listening on, with the process name, PID, command line, project folder, and whether it is reachable only from this Mac (`localhost`) or from the network (`all interfaces`). Search by port or name, or filter by Web, DB, Dev and System.
+- **Free a port:** each row has a **Stop** button. Fluxa asks first, checks the process still owns that port, then asks it to quit and force-stops it only if it is still running after 2 seconds. Fluxa itself and system processes are never offered.
+- Scanning runs only while the window is open, and only sees your own processes, so nothing needs administrator access.
+- Open it from the new **Ports** icon next to Customize, or from the Quick Actions list.
+
+## Popover
+
+- The bottom bar is now icons only, with a tooltip on each, in both Classic and Cyber. Cyber also gains a **Draw** button, and **Quit** is red in every appearance.
+
+## Notes
+
+- Requires macOS 14 or later, Apple silicon.
+- Signed with the stable **Fluxa Code Signing** certificate; permissions carry over seamlessly from 2.9.1+.
+]]></description>
+            <enclosure url="https://github.com/zEhmsy/fluxa/releases/download/v3.1.0/Fluxa.zip" length="4069543" type="application/octet-stream" sparkle:edSignature="kTorlVA5/5YOqwHMH4J/apbGr4myhBm3Df4U7/ChyfGZOY05OLy6devo/RipMWZCb4Ck7PzgPZ9lu1tR5Sk3Cg=="/>
+        </item>
+        <item>
             <title>3.0.2</title>
             <pubDate>Fri, 27 Nov 2026 21:53:53 +0100</pubDate>
             <sparkle:version>29</sparkle:version>
