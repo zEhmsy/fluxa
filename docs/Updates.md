@@ -1,9 +1,26 @@
 # Fluxa Direct updates
 
-## Current release — 3.0.2 (29)
+## Current release — 3.1.0 (30)
 
-[Release v3.0.2](https://github.com/zEhmsy/fluxa/releases/tag/v3.0.2) uses build **29** and is the
-item the production feed advertises. Published 2026-11-27 from `main` at `7c6ef80`, feed commit
+[Release v3.1.0](https://github.com/zEhmsy/fluxa/releases/tag/v3.1.0) uses build **30** and is the
+item the production feed advertises. Published 2026-12-13 from `main` at `08db879`, feed commit
+`015d813` on `codex/updates-feed`. Signed with the stable **Fluxa Code Signing** certificate; the
+archive signature was verified with `sign_update --account fluxa.direct --verify` and the downloaded
+public assets match:
+
+```
+263ae044f376b2429a87e558f0ed12fc7307ba37733bb3a1385a06429b033517  Fluxa.zip
+d0bf31e74b1dad4dfd9d971576b8c869dc712cef5f4fc8716563b25684c7d37a  Fluxa.dmg
+```
+
+Contains: the Open Ports window (ticket 20; TCP LISTEN sockets via libproc, confirmed Stop with
+SIGTERM then SIGKILL), a Ports button beside Customize, icon-only footers with tooltips in Classic
+and Cyber, a Draw button in the Cyber footer, and a red Quit in every appearance.
+
+### Earlier: release 3.0.2 (29)
+
+
+[Release v3.0.2](https://github.com/zEhmsy/fluxa/releases/tag/v3.0.2) uses build **29**. Published 2026-11-27 from `main` at `7c6ef80`, feed commit
 `141e837` on `codex/updates-feed`. Signed with the stable **Fluxa Code Signing** certificate; the
 archive signature was verified with `sign_update --account fluxa.direct --verify` and the downloaded
 public assets match:
