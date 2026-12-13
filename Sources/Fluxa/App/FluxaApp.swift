@@ -79,6 +79,17 @@ struct FluxaApp: App {
         .windowResizability(.contentSize)
         .defaultPosition(.center)
 
+        // Listening TCP ports with a per-row Stop button.
+        Window("Open Ports", id: "open-ports") {
+            OpenPortsWindowView()
+                .environment(viewModel)
+                .environment(settings)
+                .fluxaVisualStyle(from: settings)
+                .registersFluxaWindow(id: "open-ports")
+        }
+        .windowResizability(.contentSize)
+        .defaultPosition(.center)
+
         // Dedicated window for the Trackpad Scale.
         Window("Trackpad Scale", id: "trackpad-scale") {
             TrackpadScaleWindowView()

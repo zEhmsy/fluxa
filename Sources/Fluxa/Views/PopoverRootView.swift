@@ -83,6 +83,12 @@ struct PopoverRootView: View {
                 viewModel.isShowingLidAngle = false
             }
         }
+        .onChange(of: viewModel.isShowingOpenPorts) { _, showing in
+            if showing {
+                presentWindow(id: "open-ports")
+                viewModel.isShowingOpenPorts = false
+            }
+        }
         .onChange(of: viewModel.isShowingTrackpadScale) { _, showing in
             if showing {
                 presentWindow(id: "trackpad-scale")
@@ -130,6 +136,8 @@ struct PopoverRootView: View {
                 style: settings.visualStyle,
                 onCustomize: showCustomize,
                 onAbout: showInfo,
+                onOpenPorts: { presentWindow(id: "open-ports") },
+                onScreenDraw: showScreenDraw,
                 closePopover: closePopover
             )
             .environment(viewModel)
@@ -177,7 +185,12 @@ struct PopoverRootView: View {
                 .environment(settings)
 
             // MARK: Bottom Bar
-            BottomBarView(onCustomize: showCustomize, onAbout: showInfo, onScreenDraw: showScreenDraw)
+            BottomBarView(
+                onCustomize: showCustomize,
+                onAbout: showInfo,
+                onScreenDraw: showScreenDraw,
+                onOpenPorts: { presentWindow(id: "open-ports") }
+            )
         }
         .frame(width: FluxaTheme.panelWidth)
         .background(FluxaTheme.panelBackground)

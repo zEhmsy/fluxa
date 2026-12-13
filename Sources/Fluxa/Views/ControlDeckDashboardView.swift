@@ -10,6 +10,8 @@ struct ControlDeckDashboardView: View {
     let style: FluxaVisualStyle
     let onCustomize: () -> Void
     let onAbout: () -> Void
+    var onOpenPorts: () -> Void = {}
+    var onScreenDraw: () -> Void = {}
     var closePopover: (() -> Void)?
 
     @Environment(PopoverViewModel.self) private var viewModel
@@ -369,13 +371,40 @@ struct ControlDeckDashboardView: View {
 
             HStack(spacing: 9) {
                 Button(action: onCustomize) {
-                    Label("Customize", systemImage: "slider.horizontal.3")
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.system(size: 12, weight: .semibold))
                 }
                 .buttonStyle(ControlDeckCutButtonStyle(
                     tint: palette.claude,
                     palette: palette,
                     reduceMotion: reduceMotion
                 ))
+                .help("Customize")
+                .accessibilityLabel("Customize")
+
+                Button(action: onOpenPorts) {
+                    Image(systemName: "network")
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .buttonStyle(ControlDeckCutButtonStyle(
+                    tint: palette.cpu,
+                    palette: palette,
+                    reduceMotion: reduceMotion
+                ))
+                .help("Open Ports")
+                .accessibilityLabel("Open Ports")
+
+                Button(action: onScreenDraw) {
+                    Image(systemName: "pencil.and.outline")
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .buttonStyle(ControlDeckCutButtonStyle(
+                    tint: palette.gpu,
+                    palette: palette,
+                    reduceMotion: reduceMotion
+                ))
+                .help("Screen Draw")
+                .accessibilityLabel("Screen Draw")
 
                 Button(action: onAbout) {
                     Image(systemName: "info.circle")
@@ -391,11 +420,13 @@ struct ControlDeckDashboardView: View {
                 Button {
                     NSApplication.shared.terminate(nil)
                 } label: {
-                    Label("Quit", systemImage: "power")
-                        .font(.system(size: 10.5, weight: .medium))
+                    Image(systemName: "power")
+                        .font(.system(size: 11, weight: .medium))
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(palette.secondaryText)
+                .foregroundStyle(palette.critical)
+                .help("Quit Fluxa")
+                .accessibilityLabel("Quit Fluxa")
             }
             .padding(.trailing, 12)
         }

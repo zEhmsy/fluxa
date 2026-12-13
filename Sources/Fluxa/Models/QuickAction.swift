@@ -23,6 +23,7 @@ enum ActionID: String, CaseIterable, Codable, Identifiable {
     case lidAngle     // IORegistry lid angle monitor (MacBook only)
     case trackpadScale // Force Touch trackpad used as a scale for small objects
     case screenDraw   // On-screen annotation and presentation drawing tools
+    case openPorts    // Lists TCP listening ports with a Stop button per owning process
 
     var id: String { rawValue }
 }
@@ -215,6 +216,15 @@ enum ActionCatalog {
             icon: "gyroscope",
             activeIcon: nil,
             tint: FluxaTheme.green,
+            controlStyle: .momentaryButton(label: "Open")
+        ),
+        QuickAction(
+            id: .openPorts,
+            title: "Open Ports",
+            subtitle: "See what is listening on which port",
+            icon: "network",
+            activeIcon: nil,
+            tint: FluxaTheme.blue,
             controlStyle: .momentaryButton(label: "Open")
         ),
         QuickAction(

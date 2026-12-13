@@ -31,6 +31,7 @@ final class PopoverViewModel {
     private let micMute = MicrophoneMuteService()
     let launchAtLogin = LaunchAtLoginService()
     let lidAngleMonitor = LidAngleMonitor()
+    let portScanner = PortScannerService()
     let trackpadWeight = TrackpadWeightService()
     let agentUsage = AgentUsageService()
     let systemStats = SystemStatsService()
@@ -53,6 +54,9 @@ final class PopoverViewModel {
 
     /// Signals PopoverRootView to open the Lid Angle monitor window.
     var isShowingLidAngle = false
+
+    /// Signals PopoverRootView to open the Open Ports window.
+    var isShowingOpenPorts = false
 
     /// Signals PopoverRootView to open the Trackpad Scale window.
     var isShowingTrackpadScale = false
@@ -302,6 +306,9 @@ final class PopoverViewModel {
 
             case .lidAngle:
                 isShowingLidAngle = true
+
+            case .openPorts:
+                isShowingOpenPorts = true
 
             case .trackpadScale:
                 isShowingTrackpadScale = true

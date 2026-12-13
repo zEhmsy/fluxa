@@ -8,30 +8,46 @@ struct BottomBarView: View {
     let onCustomize: () -> Void
     let onAbout: () -> Void
     var onScreenDraw: (() -> Void)? = nil
+    var onOpenPorts: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 0) {
             // Customize button
             Button(action: onCustomize) {
-                Label("Customize", systemImage: "slider.horizontal.3")
-                    .font(.system(size: 11, weight: .semibold))
-                    .labelStyle(.titleAndIcon)
+                Image(systemName: "slider.horizontal.3")
+                    .font(.system(size: 12, weight: .semibold))
             }
+            .help("Customize")
+            .accessibilityLabel("Customize")
             .buttonStyle(BottomBarButtonStyle(tint: FluxaTheme.accent, isEmphasized: true))
+
+            if let onOpenPorts {
+                Button(action: onOpenPorts) {
+                    Image(systemName: "network")
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .buttonStyle(BottomBarButtonStyle(tint: FluxaTheme.blue, isEmphasized: false))
+                .help("Open Ports")
+                .accessibilityLabel("Open Ports")
+            }
 
             if let onScreenDraw {
                 Button(action: onScreenDraw) {
-                    Label("Draw", systemImage: "pencil.and.outline")
-                        .font(.system(size: 11, weight: .medium))
+                    Image(systemName: "pencil.and.outline")
+                        .font(.system(size: 12, weight: .medium))
                 }
                 .buttonStyle(BottomBarButtonStyle(tint: FluxaTheme.indigo, isEmphasized: false))
+                .help("Screen Draw")
+                .accessibilityLabel("Screen Draw")
             }
 
             Button(action: onAbout) {
-                Label("About", systemImage: "info.circle")
-                    .font(.system(size: 11, weight: .medium))
+                Image(systemName: "info.circle")
+                    .font(.system(size: 12, weight: .medium))
             }
             .buttonStyle(BottomBarButtonStyle(tint: Color.secondary, isEmphasized: false))
+            .help("About Fluxa")
+            .accessibilityLabel("About Fluxa")
 
             Spacer()
 
@@ -39,10 +55,12 @@ struct BottomBarView: View {
             Button {
                 NSApplication.shared.terminate(nil)
             } label: {
-                Label("Quit", systemImage: "power")
-                    .font(.system(size: 11, weight: .medium))
+                Image(systemName: "power")
+                    .font(.system(size: 12, weight: .medium))
             }
-            .buttonStyle(BottomBarButtonStyle(tint: Color.secondary, isEmphasized: false))
+            .buttonStyle(BottomBarButtonStyle(tint: FluxaTheme.red, isEmphasized: false))
+            .help("Quit Fluxa")
+            .accessibilityLabel("Quit Fluxa")
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 9)
